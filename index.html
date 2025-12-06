@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tashlanov MuxammadAli — UI/UX Designer (Premium Portfolio)</title>
+  <meta name="description" content="Tashlanov MuxammadAli — UI/UX Designer. Figma, UI dizayn, foydalanuvchi tadqiqoti, prototiplash. Case-studies, Design Systems, Service offering." />
+  <meta name="author" content="Tashlanov MuxammadAli" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #fbfcfe;
+      --surface: #ffffff;
+      --muted: #6b7280;
+      --text: #0b1220;
+      --accent: #0066ff;
+      --accent-2: #7c4dff;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 18px 50px rgba(11,18,32,0.06);
+      --radius:18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+      --maxw:1200px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; color:var(--text);background:linear-gradient(180deg,#f7f9fc 0%,var(--bg) 100%);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    .container{width:94%;max-width:var(--maxw);margin:0 auto;padding:28px 0}
+
+    /* Header */
+    header{position:sticky;top:14px;z-index:80;padding:8px 0}
+    .nav{display:flex;align-items:center;justify-content:space-between;background:transparent;padding:8px;border-radius:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{
+      width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:grid;place-items:center;color:white;font-weight:700;font-family:Playfair Display;font-size:20px;box-shadow:0 8px 30px rgba(7,10,40,0.12)
+    }
+    .brand h1{font-size:16px;margin:0}
+    nav ul{display:flex;gap:12px;align-items:center;list-style:none;margin:0;padding:0}
+    .nav a.navlink{padding:10px 14px;border-radius:10px;color:var(--muted);font-weight:600}
+    .nav a.cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(7,10,40,0.08)}
+    @media(max-width:880px){
+      nav ul{display:none}
+    }
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 440px;gap:36px;align-items:center;padding:52px 0 32px}
+    .eyebrow{display:inline-block;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,rgba(124,77,255,0.09),rgba(0,102,255,0.06));color:var(--accent-2);font-weight:700;font-size:13px}
+    .hero h2{font-family:Playfair Display, serif;font-size:44px;line-height:1.02;margin:12px 0}
+    .hero p.lead{color:var(--muted);max-width:88%;font-size:16px;margin-bottom:18px}
+    .hero .chips{display:flex;gap:10px;flex-wrap:wrap}
+    .chip{background:linear-gradient(180deg,rgba(14,102,255,0.06),rgba(124,77,255,0.03));padding:8px 12px;border-radius:999px;font-weight:700;color:var(--accent-2);font-size:13px}
+
+    .hero-right{background:linear-gradient(180deg,rgba(255,255,255,0.9),#fff);padding:18px;border-radius:20px;box-shadow:var(--card-shadow);position:relative;overflow:hidden}
+    .preview-device{width:100%;height:420px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#f2f6ff);display:grid;place-items:center;border:1px solid rgba(7,10,40,0.04)}
+    .preview-device svg{width:90%;height:auto}
+
+    /* Section titles */
+    .section{padding:48px 0}
+    .section .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px}
+    .section h3{font-size:24px;margin:0}
+    .section p.sub{color:var(--muted);margin-top:6px}
+
+    /* Service cards */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .service{background:var(--surface);padding:18px;border-radius:14px;box-shadow:var(--card-shadow);border:1px solid rgba(11,18,32,0.03);transition:transform .28s}
+    .service:hover{transform:translateY(-8px)}
+    .service h4{margin:0 0 8px 0}
+    .service p{color:var(--muted);font-size:14px}
+
+    /* Process timeline */
+    .process{display:flex;gap:18px;margin-top:20px;align-items:stretch}
+    .proc-step{flex:1;background:linear-gradient(180deg,#fff,#fbfdff);padding:18px;border-radius:12px;border:1px solid rgba(11,18,32,0.03);box-shadow:0 12px 30px rgba(11,18,32,0.04)}
+    .proc-step h5{margin:0 0 8px 0}
+    .proc-step p{color:var(--muted);font-size:14px}
+
+    /* Case study */
+    .case{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:18px}
+    .case-card{background:linear-gradient(180deg,#fff,#fbfdff);padding:18px;border-radius:14px;box-shadow:var(--card-shadow);border:1px solid rgba(11,18,32,0.03)}
+    .case-hero{display:flex;gap:12px;align-items:center}
+    .badge{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;font-weight:700;font-size:13px}
+
+    /* Before/After slider */
+    .ba-wrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(11,18,32,0.04)}
+    .ba-img{display:block;width:100%;height:340px;background-size:cover;background-position:center}
+    .ba-overlay{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr}
+    .ba-overlay .left,.ba-overlay .right{opacity:0.98}
+    .ba-handle{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;background:rgba(255,255,255,0.9);padding:8px 12px;border-radius:999px;border:1px solid rgba(11,18,32,0.06);display:flex;align-items:center;gap:8px;box-shadow:0 8px 30px rgba(11,18,32,0.08)}
+    .ba-handle input[type="range"]{width:220px}
+    .ba-mask{position:absolute;left:0;top:0;bottom:0;width:50%;overflow:hidden;transition:width .18s}
+    .ba-mask img{height:100%;width:100%;object-fit:cover;display:block}
+
+    /* Projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+    .project-card{padding:16px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--card-shadow);border:1px solid rgba(11,18,32,0.03);transition:transform .24s}
+    .project-card:hover{transform:translateY(-6px)}
+    .project-meta{color:var(--muted);font-size:13px;margin-top:8px}
+
+    /* Testimonials */
+    .testimonials{display:flex;gap:18px;margin-top:18px}
+    .test{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--card-shadow);flex:1;border:1px solid rgba(11,18,32,0.03)}
+    .test p{color:var(--muted);font-size:14px}
+
+    /* Design system (palette + typography) */
+    .design-system{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+    .palette{display:flex;gap:12px;align-items:center}
+    .swatch{width:64px;height:64px;border-radius:10px;display:grid;place-items:center;color:white;font-weight:700}
+    .typography{background:#fff;padding:14px;border-radius:12px;box-shadow:var(--card-shadow);border:1px solid rgba(11,18,32,0.03)}
+
+    /* Contact */
+    .contact-wrap{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .contact-card{padding:20px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:var(--card-shadow);border:1px solid rgba(11,18,32,0.03)}
+    form input, form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(11,18,32,0.06);margin-top:8px;background:transparent}
+    .btn-ghost{padding:10px 14px;border-radius:10px;border:1px solid rgba(11,18,32,0.06);background:transparent;font-weight:700}
+    .btn-primary{padding:12px 18px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:white;border-radius:12px;border:none;font-weight:800}
+
+    footer{padding:30px 0;text-align:center;color:var(--muted);font-size:14px;margin-top:28px}
+
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;gap:20px}
+      .case{grid-template-columns:1fr;gap:20px}
+      .projects-grid{grid-template-columns:1fr 1fr}
+      .design-system{grid-template-columns:1fr}
+      .contact-wrap{grid-template-columns:1fr}
+    }
+    @media(max-width:600px){
+      .projects-grid{grid-template-columns:1fr}
+    }
+
+    /* small animations */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+    .muted{color:var(--muted)}
+    .mono{font-family:var(--mono)}
+  </style>
+</head>
+<body>
+  <header role="banner" aria-label="Navigation">
+    <div class="container nav" role="navigation">
+      <div class="brand" aria-hidden="true">
+        <div class="logo">TM</div>
+        <div>
+          <h1 style="font-size:16px;margin:0">Tashlanov MuxammadAli</h1>
+          <div style="font-size:13px;color:var(--muted)">UI/UX Dizayner — Figma · UX Research · Prototip</div>
+        </div>
+      </div>
+
+      <nav aria-label="Primary" role="navigation">
+        <ul>
+          <li><a class="navlink" href="#case">Case-study</a></li>
+          <li><a class="navlink" href="#projects">Loyihalar</a></li>
+          <li><a class="navlink" href="#process">Jarayon</a></li>
+          <li><a class="cta" href="#contact">Bog'lanish</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Premium Product & UX Design</span>
+        <h2 id="hero-title">Men foydalanuvchi muammosini <span style="color:var(--accent)">tushunaman</span> — yechimni dizayn qilaman</h2>
+        <p class="lead">Figma-da yuqori sifatli interaktiv prototiplar, chuqur foydalanuvchi tadqiqotlari va business-driven dizaynlar yarataman. Har bir loyiha — real natija va aniq o‘lchovlar bilan.</p>
+
+        <div style="margin-top:18px" class="chips" aria-hidden="false">
+          <div class="chip">Figma</div>
+          <div class="chip">UX Research</div>
+          <div class="chip">Prototyping</div>
+          <div class="chip">Design Systems</div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;align-items:center">
+          <a class="cta" href="#case">Case-study ko'rish</a>
+          <a class="navlink" href="#projects">Boshqa loyihalar</a>
+        </div>
+
+        <div style="margin-top:20px" class="muted">📍 Andijon · ✉️ <a href="mailto:m73409449@gmail.com">m73409449@gmail.com</a> · 📱 <a href="https://t.me/Alichombola_m" target="_blank" rel="noopener">@Alichombola_m</a></div>
+      </div>
+
+      <aside class="hero-right" aria-hidden="true">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div>
+            <div style="font-weight:800;font-size:16px">Featured — Fintech app</div>
+            <div class="muted" style="font-size:13px;margin-top:6px">Product redesign · onboarding flow · microcopy</div>
+          </div>
+          <div style="font-weight:700;color:var(--accent-2)">Case #01</div>
+        </div>
+
+        <div class="preview-device" style="margin-top:14px">
+
+            <img src="logo.jpg" alt="">
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section reveal" aria-labelledby="services-title">
+      <div class="head">
+        <div>
+          <h3 id="services-title">Xizmatlar</h3>
+          <p class="sub">Yagona professional paket — researchdan to final handoffgacha.</p>
+        </div>
+        <div class="muted">Ishga tayyor: prototype, design system, handoff</div>
+      </div>
+
+      <div class="services">
+        <div class="service" role="article" aria-labelledby="s1">
+          <h4 id="s1">UX Research & Testing</h4>
+          <p>Qual & quant tadqiqotlar, user interviews, task testing va usability auditlari orqali haqiqiy insights olish.</p>
+        </div>
+
+        <div class="service" role="article" aria-labelledby="s2">
+          <h4 id="s2">Product Design</h4>
+          <p>Figma-da end-to-end UI dizayn, interaction specification va responsive components yaratish.</p>
+        </div>
+
+        <div class="service" role="article" aria-labelledby="s3">
+          <h4 id="s3">Design Systems</h4>
+          <p>Tokenlar, komponent kutubxonasi va styleguide — tez development va birdam brand uchun.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="section reveal" aria-labelledby="process-title">
+      <div class="head">
+        <div>
+          <h3 id="process-title">UX jarayon — qanday ishlayman</h3>
+          <p class="sub">Aniq bosqichlar, shaffof kommunikatsiya, measurables.</p>
+        </div>
+        <div class="muted">Est. 4–8 hafta (mavjud scopega qarab)</div>
+      </div>
+
+      <div class="process" role="list">
+        <div class="proc-step" role="listitem">
+          <h5>1. Tadqiqot</h5>
+          <p>Stakeholder interview, user interviews, analytics review.</p>
+        </div>
+        <div class="proc-step" role="listitem">
+          <h5>2. Konsept</h5>
+          <p>Problem framing, user journeys, core flows, wireframes.</p>
+        </div>
+        <div class="proc-step" role="listitem">
+          <h5>3. Design</h5>
+          <p>Hi-Fi mockups, interactions, prototyping, accessibility checks.</p>
+        </div>
+        <div class="proc-step" role="listitem">
+          <h5>4. Test & Deliver</h5>
+          <p>Usability testing, iteration, handoff with assets & tokens.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDY (DETAILED) -->
+    <section id="case" class="section reveal" aria-labelledby="case-title">
+      <div class="head">
+        <div>
+          <h3 id="case-title">Case-study: Fintech Onboarding Redesign</h3>
+          <p class="sub">Ma'lumotga asoslangan UX yondashuv — konversiyani +28% ga oshirish</p>
+        </div>
+        <div class="muted">Role: Lead Product Designer · Tools: Figma, Hotjar, Typeform</div>
+      </div>
+
+      <div class="case">
+        <div class="case-card">
+          <div class="case-hero">
+            <div class="badge">Case #01</div>
+            <div>
+              <h4 style="margin:0 0 6px 0">Muammo</h4>
+              <p class="muted">Onboarding jarayonida foydalanuvchilar 2-bosqichdan chiqib ketayotgan edi — konversiya past va task completion kam.</p>
+            </div>
+          </div>
+
+          <div style="margin-top:14px">
+            <h5 style="margin-bottom:8px">Tadqiqot natijalari</h5>
+            <ul style="color:var(--muted);margin-left:18px">
+              <li>30 ta foydalanuvchi intervyusi — 45% navigatsiya chalkashligi</li>
+              <li>Hotjar session replay — inputlar chalkashligi</li>
+              <li>Typeform survey — trust issues (verification step)</li>
+            </ul>
+          </div>
+
+          <div style="margin-top:14px">
+            <h5 style="margin-bottom:8px">Yechim</h5>
+            <p class="muted">Soddalashtirilgan flow, progress indicator, microcopy va single-screen verification bilan konversiya taxminan 28% oshdi.</p>
+          </div>
+
+          <div style="margin-top:14px">
+            <h5 style="margin-bottom:8px">Natija</h5>
+            <div class="muted">A/B test: control 6.2% → variant 7.9% (28% improvement). Time-to-complete kamaydi 22%.</div>
+          </div>
+
+          <div style="margin-top:14px;display:flex;gap:10px;align-items:center">
+            <a class="btn-ghost" href="#" onclick="alert('PDF case-study yuklanadi (placeholder)')">Case PDF yuklab olish</a>
+            <a class="btn-ghost" href="#" onclick="alert('Invision / Figma link (placeholder)')">Figma Prototype</a>
+          </div>
+        </div>
+
+        <!-- Before/After visual -->
+        <div class="case-card" aria-hidden="false">
+          <h4 style="margin:0 0 8px 0">Before → After</h4>
+          <p class="muted" style="margin-top:0;margin-bottom:12px">Sliderni siljitish orqali eski va yangi dizaynni taqqoslang</p>
+
+          <div class="ba-wrap" id="baWrap">
+            <img src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'>
+              <rect width='100%' height='100%' fill='%23f5f7fb'/>
+              <text x='50%' y='45%' font-size='36' text-anchor='middle' fill='%23888'>Old UI (Onboarding — cluttered)</text>
+            </svg>" alt="old" class="ba-img" style="display:block;"/>
+
+            <div class="ba-mask" id="baMask" aria-hidden="true">
+              <img src="data:image/svg+xml;utf8,
+              <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'>
+                <rect width='100%' height='100%' fill='%23eef7ff'/>
+                <text x='50%' y='45%' font-size='36' text-anchor='middle' fill='%23006aff'>Yangi UI (Onboarding — simplified)</text>
+              </svg>" alt="new"/>
+            </div>
+
+            <div class="ba-handle" aria-hidden="true">
+              <span style="font-weight:700">Compare</span>
+              <input id="baRange" type="range" min="0" max="100" value="50" />
+            </div>
+          </div>
+
+          <p class="muted" style="margin-top:12px">Qisqa tavsif: yangi dizayn progress bar, soddalashtirilgan inputs va yaxshilangan microcopy bilan trust oshdi.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section reveal" aria-labelledby="projects-title">
+      <div class="head">
+        <div>
+          <h3 id="projects-title">Tanlangan loyihalar</h3>
+          <p class="sub">Batafsil case-studylar mavjud — har biri research va measurable natijalar bilan.</p>
+        </div>
+        <div class="muted">Dribbble / Behance / Figma prototypes available on request</div>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project-card" aria-labelledby="p1">
+          <h4 id="p1">Edu Platform UX</h4>
+          <p class="project-meta">Role: Lead Designer · Impact: learner retention +18%</p>
+        </article>
+
+        <article class="project-card" aria-labelledby="p2">
+          <h4 id="p2">E-Commerce Checkout</h4>
+          <p class="project-meta">Role: Product Designer · Result: conversion uplift +12%</p>
+        </article>
+
+        <article class="project-card" aria-labelledby="p3">
+          <h4 id="p3">Mobile Wallet UI</h4>
+          <p class="project-meta">Role: UX / UI · Result: onboarding completion +28%</p>
+        </article>
+
+        <article class="project-card" aria-labelledby="p4">
+          <h4 id="p4">Analytics Dashboard</h4>
+          <p class="project-meta">Role: Designer & Researcher · Result: adoption +22%</p>
+        </article>
+
+        <article class="project-card" aria-labelledby="p5">
+          <h4 id="p5">Design System</h4>
+          <p class="project-meta">Role: System Architect · Scalable tokens & components</p>
+        </article>
+
+        <article class="project-card" aria-labelledby="p6">
+          <h4 id="p6">Healthcare App</h4>
+          <p class="project-meta">Role: UX Research · Accessibility & compliance focus</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+   <!-- TESTIMONIALS -->
+<section id="testimonials" class="section alt">
+  <div class="container">
+    <header class="section-head reveal">
+      <h3>Mijozlar fikri & Baholar</h3>
+      <p class="sub">Fikrlaringiz men uchun juda muhim.</p>
+    </header>
+
+    <!-- ⭐ Rating -->
+    <div class="rating-box reveal d1">
+      <h4 style="margin:0 0 8px 0">Baholash</h4>
+      <div class="stars" id="stars">
+        <span data-star="1">★</span>
+        <span data-star="2">★</span>
+        <span data-star="3">★</span>
+        <span data-star="4">★</span>
+        <span data-star="5">★</span>
+      </div>
+      <p id="rating-text" class="muted" style="margin-top:6px;">Bahoni tanlang</p>
+    </div>
+
+    <!-- ✍️ Feedback Form -->
+    <div id="feedback-form" class="reveal d2" style="display:none;text-align:center;margin-top:10px">
+      <textarea id="comment" placeholder="Fikringiz..." class="feedback-input"
+        style="width:100%;max-width:500px;height:120px;padding:12px;border-radius:12px;border:1px solid rgba(11,18,32,0.05);resize:none;"></textarea>
+      <button id="submit-feedback" class="btn-primary" style="margin-top:14px;">Yuborish</button>
+    </div>
+
+    <!-- 🧾 User Comments List -->
+    <ul id="comments" class="feedback-list reveal d3" style="margin-top:22px;list-style:none;padding:0;display:flex;flex-direction:column;gap:14px;"></ul>
+  </div>
+</section>
+<style>/* Testimonials Feedback System */
+.rating-box{
+  background:linear-gradient(180deg,#fff,#fbfdff);
+  padding:18px;
+  border-radius:14px;
+  box-shadow:var(--card-shadow);
+  border:1px solid rgba(11,18,32,0.03);
+  text-align:center;
+  max-width:420px;
+  margin:0 auto;
+}
+
+.stars span{
+  font-size:36px;
+  cursor:pointer;
+  color:#d2d6e0;
+  transition:color .25s, transform .25s;
+  padding:0 4px;
+}
+.stars span.active{
+  color:#ffd23f;
+  transform:scale(1.18);
+}
+
+.feedback-item{
+  background:white;
+  border-radius:12px;
+  padding:14px 18px;
+  box-shadow:var(--card-shadow);
+  border:1px solid rgba(11,18,32,0.03);
+}
+.feedback-item strong{font-size:15px;color:var(--accent);margin-right:6px}
+.feedback-item .muted{font-size:13px;margin-top:4px}
+</style>
+<script>// ⭐ Rating + Feedback
+const stars = document.querySelectorAll("#stars span");
+const ratingText = document.getElementById("rating-text");
+const feedbackForm = document.getElementById("feedback-form");
+const commentsList = document.getElementById("comments");
+let selectedRating = 0;
+
+// Yulduz tanlash
+stars.forEach(star=>{
+  star.addEventListener("click", ()=>{
+    selectedRating = star.dataset.star;
+    stars.forEach(s=>s.classList.remove("active"));
+    for(let i=0;i<selectedRating;i++){
+      stars[i].classList.add("active");
+    }
+    ratingText.textContent = `${selectedRating} ⭐ baho tanlandi`;
+    feedbackForm.style.display = "block";
+  });
+});
+
+// Fikrni qo‘shish
+document.getElementById("submit-feedback").addEventListener("click", ()=>{
+  const comment = document.getElementById("comment").value.trim();
+  if(!comment){
+    alert("Iltimos fikr kiriting 🙂");
+    return;
+  }
+
+  // Yangi feedback element
+  const li = document.createElement("li");
+  li.className = "feedback-item";
+  li.innerHTML = `
+    <div><strong>${selectedRating} ⭐</strong> — ${comment}</div>
+    <div class="muted">Yangi baho qo‘shildi</div>
+  `;
+
+  commentsList.prepend(li); // Eng tepasiga qo‘shiladi
+  document.getElementById("comment").value = "";
+  feedbackForm.style.display = "none";
+  ratingText.textContent = "Fikr uchun rahmat! 😊";
+  stars.forEach(s=>s.classList.remove("active"));
+});
+</script>
+    <!-- DESIGN SYSTEM PREVIEW -->
+    <section id="design-system" class="section reveal" aria-labelledby="ds-title">
+      <div class="head">
+        <div>
+          <h3 id="ds-title">Design system — quick preview</h3>
+          <p class="sub">Color tokens, typography & components snapshot.</p>
+        </div>
+        <div class="muted">Delivered with Figma file & tokens</div>
+      </div>
+
+      <div class="design-system">
+        <div>
+          <h4 style="margin:0 0 8px 0">Palette</h4>
+          <div class="palette" style="margin-top:10px">
+            <div class="swatch" style="background:linear-gradient(180deg,var(--accent),var(--accent-2))">A</div>
+            <div class="swatch" style="background:#0f1724">B</div>
+            <div class="swatch" style="background:#f3f6ff;color:var(--text)">C</div>
+            <div class="swatch" style="background:#fff;border:1px solid #eef">D</div>
+          </div>
+        </div>
+
+        <div class="typography">
+          <h4 style="margin:0 0 8px 0">Typography</h4>
+          <div style="margin-top:8px">
+            <div style="font-family:Playfair Display,serif;font-size:28px;font-weight:700">Heading — Playfair Display</div>
+            <div style="font-size:18px;margin-top:6px">Body — Inter, 16px, regular</div>
+            <pre class="mono" style="margin-top:12px;background:#0b1220;color:#e6eef8;padding:12px;border-radius:8px">:root { --font-heading: 'Playfair Display'; --font-body: 'Inter'; }</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section reveal" aria-labelledby="contact-title">
+      <div class="head">
+        <div>
+          <h3 id="contact-title">Bog'lanish</h3>
+          <p class="sub">Loyiha, kolaboratsiya yoki ochiq lavozimlar uchun murojaat qiling.</p>
+        </div>
+        <div class="muted">Javoblar: odatda 24–48 soat ichida</div>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="contact-card">
+          <h4 style="margin:0 0 8px 0">Izoh qoldiring</h4>
+          <form id="contactForm" onsubmit="event.preventDefault(); handleContactForm();">
+            <label style="font-weight:700;font-size:14px">Ism</label>
+            <input name="name" id="cf-name" type="text" placeholder="Ismingiz" required />
+
+            <label style="font-weight:700;font-size:14px;margin-top:8px">Email</label>
+            <input name="email" id="cf-email" type="email" placeholder="email@misol.com" required />
+
+            <label style="font-weight:700;font-size:14px;margin-top:8px">Qisqacha loyiha</label>
+            <textarea name="message" id="cf-message" rows="5" placeholder="Loyiha tavsifi..." required></textarea>
+
+            <div style="display:flex;gap:10px;margin-top:12px">
+              <button class="btn-primary" type="submit">Yuborish</button>
+              <button class="btn-ghost" type="button" onclick="downloadCV()">CV yuklab olish</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="contact-card" aria-labelledby="contact-info">
+          <h4 id="contact-info" style="margin:0 0 8px 0">To'g'ridan-to'g'ri</h4>
+          <p class="muted" style="margin-top:6px">Email: <a href="mailto:hello@tashlanov.uz">hello@tashlanov.uz</a></p>
+          <p class="muted">Telegram: <a href="https://t.me/Raxmonov_013" target="_blank" rel="noopener">@Raxmonov_013</a></p>
+
+          <div style="margin-top:12px">
+            <h5 style="margin:0 0 8px 0">Xizmat paketlari (tez)</h5>
+            <ul style="color:var(--muted);margin-left:18px">
+              <li>Quick audit — 1 hafta</li>
+              <li>Full product design — 4–8 hafta</li>
+              <li>Design system — negotiable</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer role="contentinfo">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+        <div class="muted">© <strong>Tashlanov MuxammadAli</strong> · UI/UX Designer · All rights reserved</div>
+        <div class="muted">Built with care — Figma ready · NDA available on request</div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Simple reveal on scroll
+    function revealOnScroll(){
+      document.querySelectorAll('.reveal').forEach(el=>{
+        const rect = el.getBoundingClientRect();
+        if(rect.top < window.innerHeight - 100) el.classList.add('in');
+      });
+    }
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    // Before/After slider logic
+    (function(){
+      const baWrap = document.getElementById('baWrap');
+      const baMask = document.getElementById('baMask');
+      const range = document.getElementById('baRange');
+
+      if(!baWrap || !baMask) return;
+
+      // create range if not exists (fallback)
+      if(!range){
+        const r = document.createElement('input');
+        r.type='range'; r.min=0; r.max=100; r.value=50; r.id='baRange';
+        const handle = baWrap.querySelector('.ba-handle');
+        handle.appendChild(r);
+      }
+
+      const handle = baWrap.querySelector('.ba-handle');
+      const input = document.getElementById('baRange');
+      function updateMask(val){
+        baMask.style.width = val + '%';
+        // move handle
+        const w = baWrap.clientWidth;
+        const left = (val/100) * w;
+        handle.style.left = left + 'px';
+      }
+      input.addEventListener('input', (e)=> updateMask(e.target.value));
+      // initial
+      updateMask(input.value);
+      // responsive update on resize
+      window.addEventListener('resize', ()=> updateMask(input.value));
+    })();
+
+    // Contact form handler (placeholder)
+    function handleContactForm(){
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const msg = document.getElementById('cf-message').value.trim();
+      if(!name || !email || !msg){ alert('Iltimos barcha maydonlarni toʻldiring'); return; }
+
+      // Simulate sending — in real project connect to backend or email service
+      alert('Xabaringiz qabul qilindi. Tez orada javob olasiz, rahmat!');
+
+      // Clear form
+      document.getElementById('cf-name').value='';
+      document.getElementById('cf-email').value='';
+      document.getElementById('cf-message').value='';
+    }
+
+    // CV download placeholder - creates a simple PDF-like file (text) for demo
+    function downloadCV(){
+      const cvText = `Tashlanov MuxammadAli - UI/UX Designer\n\nSkills: Figma, UI Design, UX Research, Prototyping\nEmail: hello@tashlanov.uz\nTelegram: @Raxmonov_013\n\nCase studies:\n- Fintech onboarding redesign\n- Edu platform UX\n- E-commerce checkout`;
+      const blob = new Blob([cvText], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'Tashlanov_MuxammadAli_CV.txt';
+      document.body.appendChild(a); a.click();
+      document.body.removeChild(a); URL.revokeObjectURL(url);
+    }
+
+    // Accessibility: focus visible outline
+    (function(){
+      function handleKey(e){
+        if(e.key === 'Tab') document.body.classList.add('user-is-tabbing');
+      }
+      window.addEventListener('keydown', handleKey);
+    })();
+  </script>
+</body>
+</html>
